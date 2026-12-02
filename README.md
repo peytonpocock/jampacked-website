@@ -12,7 +12,7 @@ It runs as its own Webflow Cloud app on the Personal Portfolio site, mounted at 
 - `*-original.png` source images, not committed (see .gitignore)
 
 ## Sign-up export key
-In the Webflow Cloud dashboard, jam-packed app, environment for `main`, add a **secret**
+In the Webflow Cloud dashboard, the website app (jampacked-website), environment for `main`, add a **secret**
 environment variable `SIGNUPS_KEY` set to any long random string. The CSV link only works
 with that key; without it the export returns 404.
 
