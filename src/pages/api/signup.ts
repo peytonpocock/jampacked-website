@@ -11,6 +11,7 @@ const json = (body: unknown, status = 200) =>
   });
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
+const PHONE = /^\+?[\d\s().-]{7,24}$/;
 
 export const POST: APIRoute = async ({ request, locals }) => {
   let data: Record<string, unknown> = {};
@@ -28,14 +29,20 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const email = String(data.email ?? "").trim().toLowerCase();
   const name = String(data.name ?? "").trim().slice(0, 80) || null;
   if (!EMAIL.test(email)) return json({ ok: false, error: "That email doesn't look right." }, 400);
+  const phone = String(data.phone ?? "").trim() || null;
+  if (phone && !PHONE.test(phone)) return json({ ok: false, error: "That phone number doesn't look right." }, 400);
 
   const db = (locals as any).runtime?.env?.DB as D1Database | undefined;
   if (!db) return json({ ok: false, error: "Sign-ups are offline right now, try again soon." }, 503);
 
   try {
     await db
-      .prepare("INSERT INTO signups (email, name) VALUES (?1, ?2) ON CONFLICT(email) DO NOTHING")
-      .bind(email, name)
+      .prepare(
+        "INSERT INTO signups (email, name, phone) VALUES (?1, ?2, ?3) " +
+          "ON CONFLICT(email) DO UPDATE SET " +
+          "name = COALESCE(excluded.name, signups.name), phone = COALESCE(excluded.phone, signups.phone)"
+      )
+      .bind(email, name, phone)
       .run();
   } catch (err) {
     console.error("signup insert failed", err);

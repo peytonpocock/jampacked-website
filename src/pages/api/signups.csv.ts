@@ -17,8 +17,8 @@ export const GET: APIRoute = async ({ url, locals }) => {
 
   const db = env.DB as D1Database;
   const { results } = await db
-    .prepare("SELECT email, name, created_at FROM signups ORDER BY created_at ASC")
-    .all<{ email: string; name: string | null; created_at: string }>();
+    .prepare("SELECT email, name, phone, created_at FROM signups ORDER BY created_at ASC")
+    .all<{ email: string; name: string | null; phone: string | null; created_at: string }>();
 
   const esc = (v: unknown) => {
     const s = v == null ? "" : String(v);
@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
     const safe = /^[=+\-@]/.test(s) ? "'" + s : s;
     return '"' + safe.replace(/"/g, '""') + '"';
   };
-  const rows = [["email", "name", "signed_up_utc"], ...results.map((r) => [r.email, r.name, r.created_at])];
+  const rows = [["email", "name", "phone", "signed_up_utc"], ...results.map((r) => [r.email, r.name, r.phone, r.created_at])];
   const csv = rows.map((r) => r.map(esc).join(",")).join("\r\n") + "\r\n";
 
   return new Response(csv, {
