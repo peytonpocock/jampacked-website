@@ -70,6 +70,7 @@ const gcal =
       --px: 4px;
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { background: linear-gradient(to bottom, #960c70 0%, #ee5c1c 35%, #f7a024 55%, #10231f 58%, #164a56 75%, #22469a 100%) fixed var(--ink); color: var(--cream); scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -283,6 +284,80 @@ const gcal =
     @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .hint { animation: none; } }
 
     @media (max-width: 480px) { .times { font-size: 21px; } .countdown div { min-width: 64px; } }
+    /* ---------- tickets ---------- */
+    .tix { position: relative; }
+    .tix-loading { font-family: "Press Start 2P", monospace; font-size: 13px; color: var(--muted); letter-spacing: 2px; }
+    .tix-loading .blink { animation: blink 1s steps(1) infinite; }
+    .tix[data-state]:not([data-state="loading"]) .tix-loading { display: none; }
+    .tix-types { display: grid; gap: 12px; margin-bottom: 6px; }
+    .tix-type {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px;
+      padding: 16px 16px 14px; background: rgba(0,0,0,.38);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.18), inset 4px 4px 0 rgba(0,0,0,.4);
+    }
+    .tix-type b { font-family: "Press Start 2P", monospace; font-weight: 400; font-size: 15px; display: block; margin-bottom: 6px; color: var(--sun); }
+    .tix-type .meta { color: var(--muted); font-size: 21px; }
+    .tix-type .left { color: #ff8fc2; }
+    .stepper { display: inline-flex; align-items: center; gap: 0; box-shadow: 0 0 0 3px #160a12, 4px 4px 0 3px rgba(0,0,0,.5); }
+    .stepper button {
+      appearance: none; border: 0; cursor: pointer; width: 42px; height: 42px;
+      font-family: "Press Start 2P", monospace; font-size: 16px; color: #160a12; background: var(--amber);
+      box-shadow: inset -3px -3px 0 rgba(0,0,0,.28), inset 3px 3px 0 rgba(255,255,255,.35);
+    }
+    .stepper button:disabled { background: #6b6170; cursor: default; }
+    .stepper button:active:not(:disabled) { box-shadow: inset 3px 3px 0 rgba(0,0,0,.28); }
+    .stepper output { min-width: 46px; text-align: center; font-family: "Press Start 2P", monospace; font-size: 16px; background: rgba(0,0,0,.55); line-height: 42px; }
+    .tix-row { margin-top: 4px; }
+    .tix-terms { display: flex; gap: 10px; align-items: flex-start; font-size: 20px; }
+    .tix-terms input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--amber); flex: none; }
+    .tix-pay { font-size: 14px; }
+    .tix-pay .price { background: rgba(0,0,0,.18); padding: 3px 6px 1px; margin-left: 2px; }
+    .tix-pay[aria-busy="true"] { pointer-events: none; filter: saturate(.6); }
+    .chip-test { display: inline-block; font-family: "Press Start 2P", monospace; font-size: 10px; letter-spacing: 1px; color: #160a12; background: #8dffb0; padding: 5px 6px 3px; margin-left: 8px; vertical-align: middle; }
+    .tix-note { padding: 14px 16px 12px; margin: 0 0 20px; font-size: 22px; background: rgba(0,0,0,.4); box-shadow: inset 0 0 0 2px rgba(255,255,255,.18); }
+    .tix-note.ok { box-shadow: inset 0 0 0 2px #8dffb0; color: #d7ffe3; }
+    .tix-note.err { box-shadow: inset 0 0 0 2px #ff8fa8; color: #ffd8e0; }
+    .tix-find { margin-top: 26px; border-top: 2px dashed rgba(255,255,255,.16); padding-top: 18px; }
+    .tix-find summary { cursor: pointer; font-family: "Press Start 2P", monospace; font-size: 12px; letter-spacing: 1px; color: var(--amber); list-style: none; }
+    .tix-find summary::-webkit-details-marker { display: none; }
+    .tix-find summary::before { content: "▶ "; display: inline-block; }
+    .tix-find[open] summary::before { content: "▼ "; }
+    .tix-find p { margin-top: 14px; }
+    .tix-find form { margin-top: 0; gap: 8px; }
+    .tix-findrow { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; }
+    @media (max-width: 480px) { .tix-findrow { grid-template-columns: 1fr; } .tix-findrow .btn { justify-self: start; } }
+
+    .tix-mine { margin-bottom: 26px; }
+    .tix-hello { font-size: 26px; color: #fff; }
+    .tix-hello b { font-family: "Press Start 2P", monospace; font-weight: 400; font-size: 18px; color: #8dffb0; display: block; margin-bottom: 8px; text-shadow: 2px 2px 0 #000; }
+    .stubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; margin: 18px 0 12px; }
+    .stub {
+      position: relative; color: #160a12; background: var(--cream);
+      box-shadow: 0 0 0 3px #160a12, 8px 8px 0 3px rgba(0,0,0,.45);
+      display: grid; grid-template-rows: auto auto auto;
+    }
+    .stub-head { background: linear-gradient(to right, var(--magenta), var(--orange), var(--amber)); color: #fff; padding: 12px 14px 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .stub-head span { font-family: "Press Start 2P", monospace; font-size: 11px; letter-spacing: 1px; text-shadow: 2px 2px 0 rgba(0,0,0,.45); }
+    .stub-head small { font-size: 18px; }
+    .stub-qr { padding: 16px 16px 6px; text-align: center; }
+    .stub-qr img { width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; image-rendering: pixelated; display: block; margin: 0 auto; background: #fff; }
+    .stub-code { font-family: "Press Start 2P", monospace; font-size: 13px; letter-spacing: 2px; margin-top: 10px; }
+    .stub-perf { height: 0; border-top: 3px dashed rgba(22,10,18,.35); margin: 8px 12px; position: relative; }
+    .stub-perf::before, .stub-perf::after { content: ""; position: absolute; top: -12px; width: 20px; height: 20px; background: #1a1430; box-shadow: 0 0 0 3px #160a12; }
+    .stub-perf::before { left: -25px; } .stub-perf::after { right: -25px; }
+    .stub-info { padding: 6px 16px 16px; display: grid; gap: 2px; font-size: 21px; line-height: 1.15; }
+    .stub-info b { font-weight: 400; color: #5b3a52; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; }
+    .stub-actions { display: flex; gap: 10px; padding: 0 16px 18px; flex-wrap: wrap; }
+    .stub-actions .btn { font-size: 10px; padding: 10px 12px 8px; }
+    .stub-stamp {
+      position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-12deg);
+      font-family: "Press Start 2P", monospace; font-size: 18px; padding: 10px 12px 8px; color: #d3134f;
+      box-shadow: inset 0 0 0 4px #d3134f; background: rgba(244,239,226,.85); white-space: nowrap;
+    }
+    .stub.is-used .stub-qr img, .stub.is-void .stub-qr img { opacity: .25; }
+    .stub.pop { animation: stubpop .5s steps(5) both; }
+    @keyframes stubpop { from { transform: translateY(30px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .stub.pop { animation: none; } .tix-loading .blink { animation: none; } }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   </style>
 </head>
@@ -322,6 +397,65 @@ const gcal =
       </div>
       <div class="hint" aria-hidden="true">▼ SCROLL ▼</div>
     </header>
+
+    <section id="tickets" class="wrap reveal" aria-labelledby="tix-title">
+      <div class="panel tix" id="tix" data-state="loading">
+        <p class="kicker">Tickets</p>
+        <h2 id="tix-title">Get your ticket</h2>
+
+        <div id="tix-mine" class="tix-mine" hidden>
+          <p class="tix-hello" id="tix-hello"></p>
+          <div class="stubs" id="tix-stubs"></div>
+          <p class="fine">Show the QR code at the door. A screenshot works too, and they're in your inbox.</p>
+        </div>
+
+        <div id="tix-note" class="tix-note" role="status" aria-live="polite" hidden></div>
+
+        <div id="tix-loading" class="tix-loading"><span class="blink">LOADING</span><span class="dots">...</span></div>
+
+        <div id="tix-closed" hidden>
+          <p id="tix-closed-msg"></p>
+          <div class="cal" id="tix-closed-cta"></div>
+        </div>
+
+        <div class="cal" id="tix-more-wrap" hidden><button class="btn alt" type="button" id="tix-more">Buy one for a mate</button></div>
+
+        <form id="tix-buy" novalidate hidden>
+          <div id="tix-types" class="tix-types"></div>
+          <div class="row tix-row">
+            <label>Full name
+              <input type="text" name="name" required autocomplete="name" maxlength="80" placeholder="Enter name" />
+            </label>
+            <label>Email for your ticket
+              <input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" />
+            </label>
+            <label id="tix-phone-wrap"><span>Phone <span id="tix-phone-opt">(optional)</span></span>
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="07700 900000" />
+            </label>
+          </div>
+          <label class="tix-terms" id="tix-terms" hidden><input type="checkbox" name="terms" value="1" /> <span id="tix-terms-text">I accept the terms</span></label>
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="formfoot">
+            <button class="btn pink tix-pay" type="submit" id="tix-pay">Buy ticket</button>
+            <span class="status" id="tix-status" role="status" aria-live="polite"></span>
+          </div>
+          <p class="fine" id="tix-fine">Secure checkout by Stripe. Your ticket lands right here and in your inbox.</p>
+        </form>
+
+        <details class="tix-find" id="tix-find" hidden>
+          <summary>Already got a ticket?</summary>
+          <p>Bought on another phone or lost the email? Pop in the email you used and we'll send your ticket straight back over.</p>
+          <form id="tix-find-form" novalidate>
+            <div class="tix-findrow">
+              <input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Email you booked with" />
+              <button class="btn alt" type="submit">Send it</button>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <span class="status" id="tix-find-status" role="status" aria-live="polite"></span>
+          </form>
+        </details>
+      </div>
+    </section>
 
     <section id="lineup" class="wrap reveal">
       <div class="panel">
@@ -735,6 +869,256 @@ const gcal =
         status.className = "status err"; status.textContent = err.message;
       } finally { btn.disabled = false; }
     });
+
+    /* ================= tickets (sold by the ticket site at /tickets, right here on the page) ================= */
+    (function tickets() {
+      const API = (document.body.dataset.tickets || "/tickets").replace(/\/$/, "");
+      const EVENT = "jam-packed";
+      const KEY = "jampacked.orders";
+      const $ = (id) => document.getElementById(id);
+      const box = $("tix"), buy = $("tix-buy"), note = $("tix-note"), mine = $("tix-mine"), stubs = $("tix-stubs");
+      const heroCta = document.querySelector(".hero .cta .btn");
+      let info = null;
+      let qty = {};
+
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const money = (p, cur) => {
+        if (!p) return "Free";
+        try { return new Intl.NumberFormat("en-GB", { style: "currency", currency: (cur || "gbp").toUpperCase(), minimumFractionDigits: p % 100 ? 2 : 0 }).format(p / 100); }
+        catch { return "£" + (p / 100).toFixed(2); }
+      };
+      const saved = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]").filter((x) => /^[A-Za-z0-9]{6,40}$/.test(x)); } catch { return []; } };
+      const save = (ids) => { try { localStorage.setItem(KEY, JSON.stringify([...new Set(ids)].slice(-10))); } catch {} };
+      const remember = (id) => save([...saved(), id]);
+      const forget = (id) => save(saved().filter((x) => x !== id));
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const getJson = async (path, opts) => {
+        const res = await fetch(API + path, { headers: { Accept: "application/json", ...(opts && opts.body ? { "Content-Type": "application/json" } : {}) }, credentials: "same-origin", ...opts });
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok, status: res.status, data };
+      };
+      function say(msg, kind) {
+        note.hidden = !msg; note.className = "tix-note" + (kind ? " " + kind : ""); note.textContent = msg || "";
+      }
+      function setHero(label, href) {
+        if (!heroCta) return;
+        heroCta.textContent = label; heroCta.setAttribute("href", href); heroCta.classList.add("pink");
+      }
+
+      /* ---------- your tickets ---------- */
+      const orders = new Map(); // id -> order data with tickets
+      function renderMine(fresh) {
+        const list = [...orders.values()].filter((o) => o.tickets && o.tickets.length);
+        mine.hidden = list.length === 0;
+        if (!list.length) return;
+        const all = list.flatMap((o) => o.tickets);
+        const name = list.find((o) => o.name)?.name;
+        $("tix-hello").innerHTML = `<b>${fresh ? "YOU'RE IN!" : "YOU'RE GOING!"}</b>${all.length === 1 ? "Here's your ticket" : `Here are your ${all.length} tickets`}${name ? `, ${esc(name)}` : ""}. See you on the 6th.`;
+        $("tix-title").textContent = all.length === 1 ? "Your ticket" : "Your tickets";
+        stubs.innerHTML = all.map((t, i) => {
+          const used = !!t.checkedInAt, voided = t.status !== "valid";
+          return `<article class="stub${fresh ? " pop" : ""}${used ? " is-used" : ""}${voided ? " is-void" : ""}" style="animation-delay:${i * 90}ms">
+            <div class="stub-head"><span>ADMIT ${t.admits > 1 ? t.admits : "ONE"}</span><small>${all.length > 1 ? `${i + 1} of ${all.length}` : "Jam Packed"}</small></div>
+            <div class="stub-qr"><img src="${esc(t.qr)}" alt="QR code for ticket ${esc(t.code)}" width="220" height="220" loading="lazy" /><div class="stub-code">${esc(t.code)}</div></div>
+            ${voided ? '<div class="stub-stamp">CANCELLED</div>' : used ? '<div class="stub-stamp">CHECKED IN</div>' : ""}
+            <div class="stub-perf" aria-hidden="true"></div>
+            <div class="stub-info">
+              <b>${esc(t.type)}${t.holder ? "" : ""}</b>${t.holder ? `<span>${esc(t.holder)}</span>` : ""}
+              <span>Sat 6 Feb, 6pm till 2am</span><span>Anella, Bread St, Penzance</span>
+            </div>
+            <div class="stub-actions">
+              <a class="btn" href="${esc(t.qr)}" download="jampacked-ticket-${esc(t.code)}.png">Save QR</a>
+              <a class="btn alt" href="${esc(t.url)}" target="_blank" rel="noopener">Open</a>
+            </div>
+          </article>`;
+        }).join("");
+        setHero(all.length === 1 ? "My ticket" : "My tickets", "#tickets");
+      }
+      async function loadOrder(id, { wait = false } = {}) {
+        // Right after paying, Stripe can take a few seconds to confirm, so keep checking for a bit.
+        for (let i = 0; i < (wait ? 24 : 1); i++) {
+          const r = await getJson(`/api/embed/order/${encodeURIComponent(id)}`).catch(() => null);
+          if (!r) return null;
+          if (r.status === 404 || (r.data.event && r.data.event !== EVENT)) { forget(id); return null; }
+          const st = r.data.status;
+          if (st === "paid" || st === "comp") { orders.set(id, r.data); remember(id); return r.data; }
+          if (st !== "pending") { forget(id); return r.data; }
+          if (!wait) return r.data;
+          await sleep(i < 8 ? 1500 : 3000);
+        }
+        return { status: "pending" };
+      }
+
+      /* ---------- buying ---------- */
+      function total() {
+        return (info?.types || []).reduce((n, t) => n + (qty[t.id] || 0) * (t.price || 0), 0);
+      }
+      function count() { return Object.values(qty).reduce((a, b) => a + b, 0); }
+      function updatePay() {
+        const n = count(), p = total();
+        const hasTickets = orders.size > 0;
+        $("tix-pay").innerHTML = n === 0 ? "Pick a ticket" : `${hasTickets ? "Buy" : "Get"} ${n === 1 ? "ticket" : n + " tickets"} <span class="price">${money(p, info.currency)}</span>`;
+        $("tix-pay").disabled = n === 0;
+      }
+      function renderTypes() {
+        const one = info.types.length === 1;
+        $("tix-types").innerHTML = info.types.map((t) => {
+          const can = t.state === "on_sale" && t.available > 0;
+          const max = Math.max(0, t.available);
+          const left = info.remaining != null && can ? `<span class="left"> · ${info.remaining} left</span>` : "";
+          return `<div class="tix-type" data-id="${t.id}">
+            <div><b>${esc(one ? "Entry" : t.name)}</b><span class="meta">${can ? money(t.price, info.currency) + (t.tier && t.tier !== t.name ? ` · ${esc(t.tier)}` : "") : t.state === "not_yet" ? "Not on sale yet" : "Sold out"}${left}</span>${t.description ? `<div class="meta">${esc(t.description)}</div>` : ""}</div>
+            ${can ? `<div class="stepper" role="group" aria-label="How many ${esc(t.name)} tickets">
+              <button type="button" data-d="-1" aria-label="One fewer">-</button><output aria-live="polite">${qty[t.id] || 0}</output><button type="button" data-d="1" aria-label="One more">+</button>
+            </div>` : ""}
+          </div>`;
+        }).join("");
+        $("tix-types").querySelectorAll(".tix-type").forEach((row) => {
+          const t = info.types.find((x) => String(x.id) === row.dataset.id);
+          const out = row.querySelector("output");
+          const [minus, plus] = row.querySelectorAll("button");
+          if (!out) return;
+          const sync = () => {
+            const n = qty[t.id] || 0;
+            out.textContent = n; minus.disabled = n <= 0;
+            plus.disabled = n >= Math.min(t.available, t.max) || count() >= Math.max(...info.types.map((x) => x.max));
+            updatePay();
+          };
+          row.addEventListener("click", (e) => {
+            const b = e.target.closest("button[data-d]"); if (!b) return;
+            let n = (qty[t.id] || 0) + Number(b.dataset.d);
+            if (n > 0 && n < t.min) n = Number(b.dataset.d) > 0 ? t.min : 0;
+            qty[t.id] = Math.max(0, Math.min(n, t.available, t.max));
+            $("tix-types").querySelectorAll(".tix-type").forEach((r) => r._sync && r._sync());
+          });
+          row._sync = sync;
+          sync();
+        });
+      }
+      let wantMore = false;
+      $("tix-more").addEventListener("click", () => { wantMore = true; showBuy(); buy.name.focus(); });
+      function showBuy() {
+        // Once you've got tickets, buying more sits behind a button so your ticket stays front and centre.
+        $("tix-more-wrap").hidden = !(orders.size && !wantMore);
+        buy.hidden = !!(orders.size && !wantMore);
+        info.types.forEach((t) => { if (t.state === "on_sale" && t.available > 0 && qty[t.id] == null) qty[t.id] = info.types.length === 1 && orders.size === 0 ? Math.max(1, t.min) : 0; });
+        renderTypes();
+        const ph = info.phone || "optional";
+        $("tix-phone-wrap").hidden = ph === "hidden";
+        $("tix-phone-opt").hidden = ph === "required";
+        buy.phone.required = ph === "required";
+        if (info.terms != null) { $("tix-terms").hidden = false; if (info.terms) $("tix-terms-text").textContent = info.terms; }
+        if (info.demo) $("tix-fine").innerHTML = 'Test mode<span class="chip-test">NO REAL PAYMENT</span> The ticket site is still in demo mode, so checkout is pretend.';
+        if (orders.size) $("tix-title").textContent = "Your tickets";
+        updatePay();
+      }
+      function showClosed(msg, ctas) {
+        $("tix-closed").hidden = false;
+        $("tix-closed-msg").textContent = msg;
+        $("tix-closed-cta").innerHTML = (ctas || []).map((c) => `<a class="btn ${c.cls || ""}" href="${esc(c.href)}"${c.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(c.label)}</a>`).join("");
+      }
+
+      buy.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const st = $("tix-status");
+        const err = (m, el) => { st.className = "status err"; st.textContent = m; if (el) el.focus(); };
+        const fd = new FormData(buy);
+        const name = String(fd.get("name") || "").trim();
+        const email = String(fd.get("email") || "").trim();
+        const phone = String(fd.get("phone") || "").trim();
+        if (!count()) return err("Pick how many tickets you want.");
+        if (!name) return err("Add your name.", buy.name);
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err("That email doesn't look right.", buy.email);
+        if (buy.phone.required && !phone) return err("Add a phone number.", buy.phone);
+        if (phone && !/^\+?[\d\s().-]{7,24}$/.test(phone)) return err("That phone number doesn't look right.", buy.phone);
+        if (info.terms != null && !fd.get("terms")) return err("Please accept the terms to continue.", buy.terms);
+        const btn = $("tix-pay");
+        btn.setAttribute("aria-busy", "true"); btn.textContent = "One sec...";
+        st.className = "status"; st.textContent = "";
+        const body = { event: EVENT, name, email, phone, website: fd.get("website") || "", return: location.origin + location.pathname };
+        if (fd.get("terms")) body.terms = "1";
+        for (const [id, n] of Object.entries(qty)) if (n > 0) body["qty_" + id] = String(n);
+        try {
+          const r = await getJson("/api/checkout", { method: "POST", body: JSON.stringify(body) });
+          if (!r.ok || !r.data.redirect) throw new Error(r.data.error || "Something went wrong, try again.");
+          btn.textContent = "Taking you to pay...";
+          location.href = r.data.redirect;
+          return;
+        } catch (ex) {
+          err(ex.message || "Something went wrong, try again.");
+          btn.removeAttribute("aria-busy"); updatePay();
+          refreshInfo(); // prices or stock may have moved
+        }
+      });
+
+      /* ---------- already got a ticket ---------- */
+      $("tix-find-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const f = e.target, st = $("tix-find-status");
+        const email = String(f.email.value || "").trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { st.className = "status err"; st.textContent = "That email doesn't look right."; f.email.focus(); return; }
+        const b = f.querySelector("button"); b.disabled = true; st.className = "status"; st.textContent = "Checking...";
+        try {
+          const r = await getJson("/api/embed/find", { method: "POST", body: JSON.stringify({ email, event: EVENT, website: f.website.value || "" }) });
+          if (!r.ok) throw new Error(r.data.error || "Something went wrong, try again.");
+          st.className = "status ok"; st.textContent = "If that email has a Jam Packed ticket, it's on its way. Have a look in spam too.";
+          f.reset();
+        } catch (ex) { st.className = "status err"; st.textContent = ex.message; }
+        finally { b.disabled = false; }
+      });
+
+      /* ---------- start ---------- */
+      async function refreshInfo() {
+        const r = await getJson(`/api/embed/${EVENT}`).catch(() => null);
+        info = r && r.ok ? r.data : { state: "unavailable" };
+        $("tix-closed").hidden = true; buy.hidden = true; $("tix-more-wrap").hidden = true;
+        const st = info.state;
+        $("tix-find").hidden = st === "unavailable";
+        if (st === "on_sale") { showBuy(); if (!orders.size) setHero("Get tickets", "#tickets"); }
+        else if (st === "external") { showClosed("Tickets are on sale now.", [{ label: "Get tickets", href: info.pageUrl, cls: "pink" }]); if (!orders.size) setHero("Get tickets", info.pageUrl); }
+        else if (st === "not_yet") {
+          const when = info.onSaleAt ? new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(new Date(info.onSaleAt)) : "soon";
+          showClosed(`Tickets go on sale ${when}. Get updates and we'll give you a shout.`, [{ label: "Get updates", href: "#updates" }]);
+        }
+        else if (st === "sold_out") showClosed("Online tickets are all gone. Get updates in case any come back.", [{ label: "Get updates", href: "#updates" }]);
+        else if (st === "ended") showClosed("Online ticket sales have closed.", []);
+        else if (st === "paused") showClosed("Ticket sales are paused for a moment. Try again soon.", []);
+        else if (!orders.size) showClosed("Online tickets drop soon. Get updates and you'll hear first.", [{ label: "Get updates", href: "#updates" }]);
+        box.dataset.state = st;
+      }
+
+      (async () => {
+        const params = new URLSearchParams(location.search);
+        const back = params.get("order");
+        const paid = params.has("paid"), cancelled = params.has("cancelled");
+        if (back) {
+          history.replaceState(null, "", location.pathname + "#tickets");
+          requestAnimationFrame(() => $("tickets").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }));
+          $("tickets").classList.add("in");
+        }
+        const pending = [];
+        for (const id of saved()) if (id !== back) pending.push(loadOrder(id));
+        let backResult = null;
+        if (back && cancelled) {
+          await getJson(`/api/embed/order/${encodeURIComponent(back)}`, { method: "POST", body: JSON.stringify({ action: "cancel" }) }).catch(() => {});
+          forget(back);
+          say("No worries, payment cancelled and nothing was taken. Your ticket's still here if you want it.", "");
+        } else if (back && /^[A-Za-z0-9]{6,40}$/.test(back)) {
+          box.dataset.state = "loading";
+          say("Payment received. Printing your ticket...", "ok");
+          backResult = loadOrder(back, { wait: paid });
+        }
+        await Promise.all(pending);
+        if (backResult) {
+          const o = await backResult;
+          if (o && (o.status === "paid" || o.status === "comp")) { say("", ""); glitch(); }
+          else if (o && o.status === "pending") say("Your payment is still going through. Your ticket will show here and land in your inbox in a minute.", "");
+          else say("That payment didn't go through, so nothing was taken. Give it another go below.", "err");
+        }
+        renderMine(!!(backResult && orders.has(back)));
+        await refreshInfo();
+      })();
+    })();
 
     /* ================= share ================= */
     document.getElementById("share").addEventListener("click", async () => {
