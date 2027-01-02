@@ -19,7 +19,7 @@ const gcal =
   "&details=" + encodeURIComponent(
     "A night of Garage + D&B at Anella.\n\n" +
     lineup.map((l) => `${l.name} ${l.time}`).join("\n") +
-    "\n\nMario Kart from 6pm to 9pm. £3 on the door. 18+.\n\n" + site
+    "\n\nMario Kart from 6pm to 9pm. £3 online or on the door. 18+.\n\n" + site
   );
 ---
 <!doctype html>
@@ -28,12 +28,12 @@ const gcal =
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Jam Packed · Garage + D&B at Anella, Penzance · Sat 6 Feb</title>
-  <meta name="description" content="Jam Packed presents a night of Garage + D&B at Anella, Bread St, Penzance. Saturday 6th February, 6pm to 2am. £3 on the door, Mario Kart from 6pm to 9pm, 18+." />
+  <meta name="description" content="Jam Packed presents a night of Garage + D&B at Anella, Bread St, Penzance. Saturday 6th February, 6pm to 2am. £3 online or on the door, Mario Kart from 6pm to 9pm, 18+." />
   <meta name="theme-color" content="#14102a" />
   <link rel="canonical" href={site} />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Jam Packed · Sat 6th of Feb @ Anella" />
-  <meta property="og:description" content="A night of Garage + D&B in Penzance. Trevaylor, Chasm, Chappers, Ironside. £3 on the door." />
+  <meta property="og:description" content="A night of Garage + D&B in Penzance. Trevaylor, Chasm, Chappers, Ironside. £3 online or on the door." />
   <meta property="og:url" content={site} />
   <meta property="og:image" content={`${site}/og.jpg`} />
   <meta name="twitter:card" content="summary_large_image" />
@@ -387,7 +387,7 @@ const gcal =
       </p>
 
       <p class="date" id="date"><span>SAT 6TH</span> <span>OF FEB</span></p>
-      <p class="times">6PM TILL 2AM · £3 ON THE DOOR · 18+</p>
+      <p class="times">6PM TILL 2AM · £3 ONLINE OR ON THE DOOR · 18+</p>
 
       <div class="countdown" id="countdown" aria-label="Countdown to doors">
         <div><b data-u="d">--</b><small>DAYS</small></div>
@@ -397,7 +397,7 @@ const gcal =
       </div>
 
       <div class="cta">
-        <a class="btn" href="#updates">Get updates</a>
+        <a class="btn pink" href="#tickets">Get tickets</a>
         <a class="btn alt" href="#calendar">Add to calendar</a>
       </div>
       <div class="hint" aria-hidden="true">▼ SCROLL ▼</div>
@@ -421,6 +421,15 @@ const gcal =
         <div id="tix-closed" hidden>
           <p id="tix-closed-msg"></p>
           <div class="cal" id="tix-closed-cta"></div>
+          <form id="tix-notify" class="tix-notify" novalidate hidden>
+            <div class="tix-findrow">
+              <input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email" />
+              <button class="btn pink" type="submit">Keep me posted</button>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <span class="status" id="tix-notify-status" role="status" aria-live="polite"></span>
+            <p class="fine">Only Jam Packed news. Reply to any email to get taken off the list.</p>
+          </form>
         </div>
 
         <div class="tix-queue" id="tix-queue" role="status" aria-live="polite" hidden>
@@ -443,6 +452,7 @@ const gcal =
               <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="07700 900000" />
             </label>
           </div>
+          <label class="tix-terms"><input type="checkbox" name="updates" value="1" /> <span>Keep me posted about future Jam Packed events</span></label>
           <label class="tix-terms" id="tix-terms" hidden><input type="checkbox" name="terms" value="1" /> <span id="tix-terms-text">I accept the terms</span></label>
           <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <div class="formfoot">
@@ -484,37 +494,10 @@ const gcal =
 
     <section class="wrap reveal" aria-label="Event details">
       <div class="facts">
-        <div class="fact"><span class="big">£3</span><span>on the door</span></div>
+        <div class="fact"><span class="big">£3</span><span>online or on the door</span></div>
         <div class="fact"><span class="big">6PM-9PM</span><span>Mario Kart. Bring your A game.</span></div>
         <div class="fact"><span class="big">18+</span><span>Bring ID</span></div>
         <div class="fact"><span class="big">ANELLA</span><span>Bread St, Penzance</span></div>
-      </div>
-    </section>
-
-    <section id="updates" class="wrap reveal">
-      <div class="panel">
-        <p class="kicker">Stay in the loop</p>
-        <h2>Get updates</h2>
-        <p>Set times, any lineup news and a reminder before the night. Nothing else, no spam.</p>
-        <form id="signup" novalidate>
-          <div class="row">
-            <label>Email
-              <input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" />
-            </label>
-            <label>First name (optional)
-              <input type="text" name="name" autocomplete="given-name" maxlength="80" placeholder="Enter name" />
-            </label>
-            <label>Phone (optional)
-              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="07700 900000" />
-            </label>
-          </div>
-          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-          <div class="formfoot">
-            <button class="btn pink" type="submit">Sign me up</button>
-            <span class="status" id="status" role="status" aria-live="polite"></span>
-          </div>
-          <p class="fine">We'll only use your details for Jam Packed updates. Reply to any email to get taken off the list.</p>
-        </form>
       </div>
     </section>
 
@@ -847,39 +830,6 @@ const gcal =
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-    /* ================= sign-up ================= */
-    const form = document.getElementById("signup");
-    const status = document.getElementById("status");
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fd = new FormData(form);
-      const email = String(fd.get("email") || "").trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        status.className = "status err"; status.textContent = "That email doesn't look right.";
-        form.email.focus(); return;
-      }
-      const phone = String(fd.get("phone") || "").trim();
-      if (phone && !/^\+?[\d\s().-]{7,24}$/.test(phone)) {
-        status.className = "status err"; status.textContent = "That phone number doesn't look right.";
-        form.phone.focus(); return;
-      }
-      const btn = form.querySelector("button");
-      btn.disabled = true; status.className = "status"; status.textContent = "Saving...";
-      try {
-        const res = await fetch(`${BASE}/api/signup`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, name: fd.get("name") || "", phone, website: fd.get("website") || "" }),
-        });
-        const out = await res.json().catch(() => ({}));
-        if (!res.ok || !out.ok) throw new Error(out.error || "Something went wrong, try again.");
-        status.className = "status ok"; status.textContent = "You're on the list. See you on the 6th!";
-        form.reset(); glitch();
-      } catch (err) {
-        status.className = "status err"; status.textContent = err.message;
-      } finally { btn.disabled = false; }
-    });
-
     /* ================= tickets (sold by the ticket site at /tickets, right here on the page) ================= */
     (function tickets() {
       const API = (document.body.dataset.tickets || "/tickets").replace(/\/$/, "");
@@ -975,7 +925,7 @@ const gcal =
         $("tix-types").innerHTML = info.types.map((t) => {
           const can = t.state === "on_sale" && t.available > 0;
           const max = Math.max(0, t.available);
-          const left = info.remaining != null && can ? `<span class="left"> · ${info.remaining} left</span>` : "";
+          const left = info.remaining != null && info.remaining <= 30 && can ? `<span class="left"> · ${info.remaining} left</span>` : "";
           return `<div class="tix-type" data-id="${t.id}">
             <div><b>${esc(one ? "Entry" : t.name)}</b><span class="meta">${can ? money(t.price, info.currency) + (t.tier && t.tier !== t.name ? ` · ${esc(t.tier)}` : "") : t.state === "not_yet" ? "Not on sale yet" : "Sold out"}${left}</span>${t.description ? `<div class="meta">${esc(t.description)}</div>` : ""}</div>
             ${can ? `<div class="stepper" role="group" aria-label="How many ${esc(t.name)} tickets">
@@ -1021,7 +971,7 @@ const gcal =
             admitted = true; queueing = false; q.hidden = true;
             if (d.expiresAt) {
               const t = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(d.expiresAt)).replace(/\s/g, "").toLowerCase();
-              say(`You're through the queue! Grab your tickets before ${t}.`, "ok");
+              say(`You're through the queue! We've reserved your tickets until ${t}.`, "ok");
             }
             showBuy(); if (wantMore) buy.name.focus();
             return;
@@ -1051,8 +1001,9 @@ const gcal =
         if (orders.size) $("tix-title").textContent = "Your tickets";
         updatePay();
       }
-      function showClosed(msg, ctas) {
+      function showClosed(msg, ctas, notify) {
         $("tix-closed").hidden = false;
+        $("tix-notify").hidden = !notify;
         $("tix-closed-msg").textContent = msg;
         $("tix-closed-cta").innerHTML = (ctas || []).map((c) => `<a class="btn ${c.cls || ""}" href="${esc(c.href)}"${c.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(c.label)}</a>`).join("");
       }
@@ -1073,6 +1024,7 @@ const gcal =
         if (info.terms != null && !fd.get("terms")) return err("Please accept the terms to continue.", buy.terms);
         const btn = $("tix-pay");
         btn.setAttribute("aria-busy", "true"); btn.textContent = "One sec...";
+        if (fd.get("updates")) joinList(email, name.split(" ")[0], phone, fd.get("website")); // opted in to future event news
         st.className = "status"; st.textContent = "";
         const body = { event: EVENT, name, email, phone, website: fd.get("website") || "", return: location.origin + location.pathname };
         if (fd.get("terms")) body.terms = "1";
@@ -1092,6 +1044,24 @@ const gcal =
           btn.removeAttribute("aria-busy"); updatePay();
           refreshInfo(); // prices or stock may have moved
         }
+      });
+
+      /* ---------- updates list (the site's own sign-up list) ---------- */
+      const SITE = document.body.dataset.base || "";
+      const joinList = (email, name, phone, website) => fetch(`${SITE}/api/signup`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+        body: JSON.stringify({ email, name: name || "", phone: phone || "", website: website || "" }),
+      }).then((r) => r.json()).catch(() => ({ ok: false }));
+      $("tix-notify").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const f = e.target, st = $("tix-notify-status");
+        const email = String(f.email.value || "").trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { st.className = "status err"; st.textContent = "That email doesn't look right."; f.email.focus(); return; }
+        const b = f.querySelector("button"); b.disabled = true; st.className = "status"; st.textContent = "Saving...";
+        const out = await joinList(email, "", "", f.website.value);
+        b.disabled = false;
+        if (out.ok) { st.className = "status ok"; st.textContent = "You're on the list. We'll give you a shout."; f.reset(); glitch(); }
+        else { st.className = "status err"; st.textContent = out.error || "Something went wrong, try again."; }
       });
 
       /* ---------- already got a ticket ---------- */
@@ -1121,12 +1091,12 @@ const gcal =
         else if (st === "external") { showClosed("Tickets are on sale now.", [{ label: "Get tickets", href: info.pageUrl, cls: "pink" }]); if (!orders.size) setHero("Get tickets", info.pageUrl); }
         else if (st === "not_yet") {
           const when = info.onSaleAt ? new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(new Date(info.onSaleAt)) : "soon";
-          showClosed(`Tickets go on sale ${when}. Get updates and we'll give you a shout.`, [{ label: "Get updates", href: "#updates" }]);
+          showClosed(`Tickets go on sale ${when}. Leave your email and we'll give you a shout.`, [], true);
         }
-        else if (st === "sold_out") showClosed("Online tickets are all gone. Get updates in case any come back.", [{ label: "Get updates", href: "#updates" }]);
+        else if (st === "sold_out") showClosed("Online tickets are all gone. Leave your email in case any come back.", [], true);
         else if (st === "ended") showClosed("Online ticket sales have closed.", []);
         else if (st === "paused") showClosed("Ticket sales are paused for a moment. Try again soon.", []);
-        else if (!orders.size) showClosed("Online tickets drop soon. Get updates and you'll hear first.", [{ label: "Get updates", href: "#updates" }]);
+        else if (!orders.size) showClosed("Online tickets drop soon. Leave your email and you'll hear first.", [], true);
         box.dataset.state = st;
       }
 
@@ -1165,7 +1135,7 @@ const gcal =
 
     /* ================= share ================= */
     document.getElementById("share").addEventListener("click", async () => {
-      const data = { title: "Jam Packed · Sat 6th of Feb @ Anella", text: "Garage + D&B in Penzance, £3 on the door", url: "https://peyton.media/jampacked" };
+      const data = { title: "Jam Packed · Sat 6th of Feb @ Anella", text: "Garage + D&B in Penzance, £3 online or on the door", url: "https://peyton.media/jampacked" };
       const b = document.getElementById("share");
       try {
         if (navigator.share) await navigator.share(data);
