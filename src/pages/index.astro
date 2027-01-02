@@ -172,6 +172,7 @@ const gcal =
     }
     .countdown div {
       min-width: 74px; padding: 8px 10px 6px; background: rgba(8,8,24,.62);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
       box-shadow: inset 0 0 0 2px rgba(255,255,255,.18), 4px 4px 0 rgba(0,0,0,.5);
     }
     .countdown b { display: block; font-family: "Press Start 2P", monospace; font-size: 22px; font-weight: 400; }
@@ -201,7 +202,7 @@ const gcal =
     /* ---------- panels ---------- */
     .panel {
       background: rgba(10, 10, 30, .66);
-      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
       box-shadow: 0 0 0 3px rgba(255,255,255,.12), 0 0 0 6px rgba(0,0,0,.5), 10px 10px 0 6px rgba(0,0,0,.35);
       padding: 34px clamp(18px, 4vw, 44px);
     }
@@ -237,6 +238,7 @@ const gcal =
     .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
     .fact {
       padding: 20px 18px 16px; background: rgba(10,10,30,.66);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
       box-shadow: 0 0 0 3px rgba(255,255,255,.12), 0 0 0 6px rgba(0,0,0,.5), 8px 8px 0 6px rgba(0,0,0,.3);
     }
     .fact .big { font-family: "Press Start 2P", monospace; font-size: 22px; display: block; margin-bottom: 10px; color: var(--sun); }
@@ -337,19 +339,21 @@ const gcal =
     .tix-hello b { font-family: "Press Start 2P", monospace; font-weight: 400; font-size: 18px; color: #8dffb0; display: block; margin-bottom: 8px; text-shadow: 2px 2px 0 #000; }
     .stubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; margin: 18px 0 12px; }
     .stub {
-      position: relative; color: #160a12; background: var(--cream);
-      box-shadow: 0 0 0 3px #160a12, 8px 8px 0 3px rgba(0,0,0,.45);
-      display: grid; grid-template-rows: auto auto auto;
+      --notch: 13px;
+      position: relative; color: #160a12; display: grid;
+      /* outline + shadow follow the cut-out notches, so nothing shows through the see-through panel */
+      filter: drop-shadow(3px 0 0 #160a12) drop-shadow(-3px 0 0 #160a12) drop-shadow(0 3px 0 #160a12) drop-shadow(0 -3px 0 #160a12) drop-shadow(8px 8px 0 rgba(0,0,0,.45));
     }
+    .stub-a, .stub-b { background: var(--cream); }
+    .stub-a { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, var(--notch) 100%, var(--notch) calc(100% - var(--notch)), 0 calc(100% - var(--notch))); padding-bottom: 10px; }
+    .stub-b { clip-path: polygon(var(--notch) 0, calc(100% - var(--notch)) 0, calc(100% - var(--notch)) var(--notch), 100% var(--notch), 100% 100%, 0 100%, 0 var(--notch), var(--notch) var(--notch)); padding-top: 12px; position: relative; }
+    .stub-b::before { content: ""; position: absolute; top: 0; left: calc(var(--notch) + 6px); right: calc(var(--notch) + 6px); border-top: 3px dashed rgba(22,10,18,.35); }
     .stub-head { background: linear-gradient(to right, var(--magenta), var(--orange), var(--amber)); color: #fff; padding: 12px 14px 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
     .stub-head span { font-family: "Press Start 2P", monospace; font-size: 11px; letter-spacing: 1px; text-shadow: 2px 2px 0 rgba(0,0,0,.45); }
     .stub-head small { font-size: 18px; }
     .stub-qr { padding: 16px 16px 6px; text-align: center; }
     .stub-qr img { width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; image-rendering: pixelated; display: block; margin: 0 auto; background: #fff; }
     .stub-code { font-family: "Press Start 2P", monospace; font-size: 13px; letter-spacing: 2px; margin-top: 10px; }
-    .stub-perf { height: 0; border-top: 3px dashed rgba(22,10,18,.35); margin: 8px 12px; position: relative; }
-    .stub-perf::before, .stub-perf::after { content: ""; position: absolute; top: -12px; width: 20px; height: 20px; background: #1a1430; box-shadow: 0 0 0 3px #160a12; }
-    .stub-perf::before { left: -25px; } .stub-perf::after { right: -25px; }
     .stub-info { padding: 6px 16px 16px; display: grid; gap: 2px; font-size: 21px; line-height: 1.15; }
     .stub-info b { font-weight: 400; color: #5b3a52; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; }
     .stub-actions { display: flex; gap: 10px; padding: 0 16px 18px; flex-wrap: wrap; }
@@ -867,6 +871,55 @@ const gcal =
 
       /* ---------- your tickets ---------- */
       const orders = new Map(); // id -> order data with tickets
+      /* Saved ticket image: name, date, time, venue, QR and the code for typing in by hand. */
+      async function saveTicket(t, n, of, link) {
+        const old = link.textContent; link.textContent = "Saving...";
+        try {
+          const img = new Image();
+          img.src = t.qr;
+          await img.decode();
+          try { await document.fonts.load('20px "Press Start 2P"'); await document.fonts.load('30px "VT323"'); } catch {}
+          const W = 720, H = 1072, c = document.createElement("canvas");
+          c.width = W; c.height = H;
+          const g = c.getContext("2d");
+          g.imageSmoothingEnabled = false;
+          const px = '"Press Start 2P", monospace', vt = '"VT323", monospace';
+          g.fillStyle = "#160a12"; g.fillRect(0, 0, W, H);
+          g.fillStyle = "#f4efe2"; g.fillRect(12, 12, W - 24, H - 24);
+          const grad = g.createLinearGradient(12, 0, W - 12, 0);
+          grad.addColorStop(0, "#b3127c"); grad.addColorStop(.5, "#ef5a1c"); grad.addColorStop(1, "#f6a623");
+          g.fillStyle = grad; g.fillRect(12, 12, W - 24, 190);
+          g.textAlign = "center"; g.textBaseline = "alphabetic";
+          g.fillStyle = "rgba(0,0,0,.45)"; g.font = `52px ${px}`; g.fillText("JAM PACKED", W / 2 + 4, 104);
+          g.fillStyle = "#fff"; g.fillText("JAM PACKED", W / 2, 100);
+          g.font = `18px ${px}`; g.fillText(`ADMIT ${t.admits > 1 ? t.admits : "ONE"}${of > 1 ? ` · ${n} OF ${of}` : ""}`, W / 2, 160);
+          g.fillStyle = "#160a12";
+          g.font = `26px ${px}`; g.fillText("SAT 6 FEB 2027", W / 2, 262);
+          g.font = `36px ${vt}`; g.fillText("6pm till 2am · Anella, Bread St, Penzance", W / 2, 310);
+          const q = 440, qx = (W - q) / 2, qy = 340;
+          g.fillStyle = "#fff"; g.fillRect(qx - 10, qy - 10, q + 20, q + 20);
+          g.drawImage(img, qx, qy, q, q);
+          g.fillStyle = "#5b3a52"; g.font = `26px ${vt}`; g.fillText("CODE FOR MANUAL ENTRY", W / 2, qy + q + 60);
+          g.fillStyle = "#160a12"; g.font = `40px ${px}`; g.fillText(t.code, W / 2, qy + q + 112);
+          g.setLineDash([14, 10]); g.strokeStyle = "rgba(22,10,18,.35)"; g.lineWidth = 4;
+          g.beginPath(); g.moveTo(50, qy + q + 150); g.lineTo(W - 50, qy + q + 150); g.stroke();
+          g.font = `34px ${vt}`; g.fillText(`${t.type}${t.holder ? " · " + t.holder : ""}`, W / 2, qy + q + 200);
+          g.fillStyle = "#5b3a52"; g.font = `28px ${vt}`; g.fillText("18+ · Bring ID · peyton.media/jampacked", W / 2, qy + q + 240);
+          const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+          const file = new File([blob], `jampacked-ticket-${t.code}.png`, { type: "image/png" });
+          // Phones: the share sheet has "Save image". Elsewhere: a normal download.
+          if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia("(pointer: coarse)").matches) {
+            try { await navigator.share({ files: [file], title: "Jam Packed ticket" }); return; } catch (err) { if (err && err.name === "AbortError") return; }
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a"); a.href = url; a.download = file.name;
+          document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        } catch {
+          window.open(t.qr, "_blank"); // fall back to the plain QR
+        } finally { link.textContent = old; }
+      }
+
       function renderMine(fresh) {
         const list = [...orders.values()].filter((o) => o.tickets && o.tickets.length);
         mine.hidden = list.length === 0;
@@ -878,20 +931,23 @@ const gcal =
         stubs.innerHTML = all.map((t, i) => {
           const used = !!t.checkedInAt, voided = t.status !== "valid";
           return `<article class="stub${fresh ? " pop" : ""}${used ? " is-used" : ""}${voided ? " is-void" : ""}" style="animation-delay:${i * 90}ms">
-            <div class="stub-head"><span>ADMIT ${t.admits > 1 ? t.admits : "ONE"}</span><small>${all.length > 1 ? `${i + 1} of ${all.length}` : "Jam Packed"}</small></div>
-            <div class="stub-qr"><img src="${esc(t.qr)}" alt="QR code for ticket ${esc(t.code)}" width="220" height="220" loading="lazy" /><div class="stub-code">${esc(t.code)}</div></div>
+            <div class="stub-a"><div class="stub-head"><span>ADMIT ${t.admits > 1 ? t.admits : "ONE"}</span><small>${all.length > 1 ? `${i + 1} of ${all.length}` : "Jam Packed"}</small></div>
+            <div class="stub-qr"><img src="${esc(t.qr)}" alt="QR code for ticket ${esc(t.code)}" width="220" height="220" loading="lazy" /><div class="stub-code">${esc(t.code)}</div></div></div>
             ${voided ? '<div class="stub-stamp">CANCELLED</div>' : used ? '<div class="stub-stamp">CHECKED IN</div>' : ""}
-            <div class="stub-perf" aria-hidden="true"></div>
-            <div class="stub-info">
+            <div class="stub-b"><div class="stub-info">
               <b>${esc(t.type)}${t.holder ? "" : ""}</b>${t.holder ? `<span>${esc(t.holder)}</span>` : ""}
               <span>Sat 6 Feb, 6pm till 2am</span><span>Anella, Bread St, Penzance</span>
             </div>
             <div class="stub-actions">
-              <a class="btn" href="${esc(t.qr)}" download="jampacked-ticket-${esc(t.code)}.png">Save QR</a>
+              <a class="btn" href="${esc(t.qr)}" download="jampacked-ticket-${esc(t.code)}.png" data-save="${i}">Save ticket</a>
               <a class="btn alt" href="${esc(t.url)}" target="_blank" rel="noopener">Open</a>
-            </div>
+            </div></div>
           </article>`;
         }).join("");
+        stubs.querySelectorAll("[data-save]").forEach((a) => a.addEventListener("click", (e) => {
+          e.preventDefault();
+          saveTicket(all[Number(a.dataset.save)], Number(a.dataset.save) + 1, all.length, a);
+        }));
         setHero(all.length === 1 ? "My ticket" : "My tickets", "#tickets");
       }
       async function loadOrder(id, { wait = false } = {}) {
